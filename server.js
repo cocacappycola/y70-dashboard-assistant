@@ -51,7 +51,7 @@ try { fs.mkdirSync(DATA, { recursive: true }); } catch (e) {}
 
 // State written before that split may still be sitting beside the code. Carry
 // it across once rather than silently starting the user over.
-const STATE_FILES = ["claude-key.txt", "notes.txt", "discord-app.json", "discord-token.json"]
+const STATE_FILES = ["claude-key.txt", "notes.txt", "discord-app.json", "discord-token.json", "github-token.txt"]
   .concat(assistant.STATE_FILES);
 function stateFile(name) {
   const target = path.join(DATA, name);

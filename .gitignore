@@ -1,5 +1,6 @@
 # Secrets — never commit these.
 claude-key.txt
+github-token.txt
 discord-app.json
 discord-token.json
 

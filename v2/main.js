@@ -688,8 +688,9 @@ setInterval(() => {
 }, HOLD_MS).unref();
 
 // ---------------------------------------------------------------- update ----
-// Reads GitHub Releases. The repo is public, so no token is needed anywhere and
-// nothing sensitive ships in the installer.
+// Reads GitHub Releases. The public forks need no token. The private fork
+// (y70-jarvis) needs one, read from github-token.txt in the data folder at the
+// moment it is used, so nothing sensitive ships in the installer.
 //
 // `fork` is the fork the pending download belongs to: this build's own fork for
 // an ordinary update, the other one while a switch is under way.
@@ -729,6 +730,16 @@ function realVersion() {
   return updaterSemver().parse(getAppVersion());
 }
 
+function githubToken() {
+  try {
+    const t = fs.readFileSync(path.join(app.getPath("userData"), "github-token.txt"), "utf8").trim();
+    return t || null;
+  } catch (e) { return null; }
+}
+function feedFor(fork) {
+  return forks.feedFor(fork, fork.private ? githubToken() : null);
+}
+
 function forkState() {
   return { ...forks.describe(), switchingTo, packaged: app.isPackaged };
 }
@@ -741,6 +752,9 @@ function switchFork(id) {
   if (!target) return { ok: false, error: "unknown fork" };
   if (!app.isPackaged) return { ok: false, error: "Run from source there is nothing to replace." };
   if (OWN_FORK && target.id === OWN_FORK.id) return cancelSwitch();
+  if (target.private && !githubToken()) {
+    return { ok: false, error: target.name + " needs a GitHub token: save one as github-token.txt in the app's data folder." };
+  }
   if (updateState.status === "downloading" || updateState.status === "checking") {
     return { ok: false, error: "An update is already downloading." };
   }
@@ -748,7 +762,7 @@ function switchFork(id) {
   switchingTo = target.id;
   autoUpdater.autoInstallOnAppQuit = false;
   autoUpdater.disableDifferentialDownload = true;
-  autoUpdater.setFeedURL(forks.feedFor(target));
+  autoUpdater.setFeedURL(feedFor(target));
   autoUpdater.currentVersion = updaterSemver().parse("0.0.0");
   setUpdate({ status: "checking", error: null, version: null, percent: 0, fork: target.id });
   reportForks();
@@ -759,7 +773,7 @@ function switchFork(id) {
 function cancelSwitch() {
   if (!switchingTo) return { ok: true, ...forkState() };
   switchingTo = null;
-  if (OWN_FORK) autoUpdater.setFeedURL(forks.feedFor(OWN_FORK));
+  if (OWN_FORK) autoUpdater.setFeedURL(feedFor(OWN_FORK));
   autoUpdater.currentVersion = realVersion();
   autoUpdater.disableDifferentialDownload = false;
   // A downloaded installer from the other fork may still be on disk; with
@@ -776,6 +790,9 @@ function initUpdater() {
 
   autoUpdater.autoDownload = true;
   autoUpdater.autoInstallOnAppQuit = true;
+  // A build of the private fork updates from its own private Releases, which
+  // need the token too.
+  if (OWN_FORK && OWN_FORK.private) autoUpdater.setFeedURL(feedFor(OWN_FORK));
   setUpdate({ fork: OWN_FORK ? OWN_FORK.id : null });
 
   autoUpdater.on("checking-for-update", () => setUpdate({ status: "checking", error: null }));

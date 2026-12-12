@@ -28,6 +28,18 @@ const FORKS = [
     repo: "y70-dashboard-assistant",
     about: "Adds Jarvis, a voice assistant, plus alarms and timers in the top bar.",
   },
+  {
+    // A private repo: its Releases are only readable with a GitHub token.
+    // Use a fine-grained token with read-only Contents on this one repo,
+    // saved as github-token.txt in the app's data folder. It is read by the
+    // native shell only, never served to the panel, and never committed.
+    id: "jarvis-private",
+    name: "Jarvis (private)",
+    owner: "cocacappycola",
+    repo: "y70-jarvis",
+    private: true,
+    about: "Your private copy of Jarvis. Needs a GitHub token saved as github-token.txt in the app's data folder.",
+  },
 ];
 
 function publishTarget() {
@@ -49,13 +61,19 @@ function describe() {
   const cur = currentFork();
   return {
     current: cur ? cur.id : null,
-    forks: FORKS.map((f) => ({ id: f.id, name: f.name, about: f.about })),
+    forks: FORKS.map((f) => ({ id: f.id, name: f.name, about: f.about, private: !!f.private })),
   };
 }
 
-// The electron-updater feed for a fork.
-function feedFor(fork) {
-  return { provider: "github", owner: fork.owner, repo: fork.repo, releaseType: "release" };
+// The electron-updater feed for a fork. A private fork needs the token; with
+// private set and a token, electron-updater reads Releases through the API.
+function feedFor(fork, token) {
+  const feed = { provider: "github", owner: fork.owner, repo: fork.repo, releaseType: "release" };
+  if (fork.private) {
+    feed.private = true;
+    if (token) feed.token = token;
+  }
+  return feed;
 }
 
 module.exports = { FORKS, currentFork, forkById, describe, feedFor };
