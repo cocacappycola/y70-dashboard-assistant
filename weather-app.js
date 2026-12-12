@@ -57,7 +57,7 @@ function resolveCoords() {
     if (!navigator.geolocation) return resolve({ ...coords, label: "New York (default)" });
     navigator.geolocation.getCurrentPosition(
       (p) => resolve({ lat: p.coords.latitude, lon: p.coords.longitude, label: "" }),
-      () => resolve({ ...coords, label: "New York (set coords in config.js)" }),
+      () => resolve({ ...coords, label: "New York (set coords in config.local.js)" }),
       { timeout: 6000 }
     );
   });

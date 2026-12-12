@@ -13,12 +13,12 @@
   <section id="setup" class="screen hidden">
     <div class="setup-card">
       <h1>Setup needed</h1>
-      <p>Open <code>config.js</code> and paste your Spotify <b>Client ID</b>.</p>
+      <p>Put your Spotify <b>Client ID</b> in <code>config.local.js</code> in the app's data folder (see <code>config.local.example.js</code>).</p>
       <ol>
         <li>Go to <b>developer.spotify.com/dashboard</b> → Create app</li>
         <li>Add redirect URI: <code>http://127.0.0.1:8888/callback</code></li>
         <li>Enable <b>Web API</b> + <b>Web Playback SDK</b></li>
-        <li>Copy the Client ID into <code>config.js</code>, then reload.</li>
+        <li>Copy the Client ID into <code>config.local.js</code>, then reload.</li>
       </ol>
     </div>
   </section>
@@ -128,6 +128,7 @@
 
   <script src="https://sdk.scdn.co/spotify-player.js"></script>
   <script src="config.js"></script>
+  <script src="/config.local.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

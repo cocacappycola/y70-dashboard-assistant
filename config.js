@@ -5,13 +5,15 @@
 //  2. App name/description: anything (e.g. "Y70 Spotify")
 //  3. Redirect URI: add EXACTLY   http://127.0.0.1:8888/callback
 //  4. Which API/SDKs:   check "Web API"  AND  "Web Playback SDK"
-//  5. Save, open the app, copy the "Client ID" and paste it below.
+//  5. Save, open the app, copy the "Client ID" and put it in config.local.js
+//     in the app's data folder (copy config.local.example.js). That file is
+//     never committed, so your own IDs stay out of this public repo.
 //
 //  (No Client Secret is needed — this uses OAuth PKCE for public clients.)
 // ============================================================================
 
 window.SPOTIFY_CONFIG = {
-  // Paste your Spotify app Client ID between the quotes:
+  // Left empty here on purpose: config.local.js fills it in.
   CLIENT_ID: "",
 
   // Must match the port the server runs on and the Redirect URI you registered.

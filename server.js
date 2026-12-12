@@ -1064,6 +1064,16 @@ const server = http.createServer((req, res) => {
   if (urlPath === "/") urlPath = "/shell.html";
   if (urlPath === "/callback") urlPath = "/index.html";
 
+  // Your own Spotify Client ID and weather spot live in config.local.js in the
+  // data folder, never in the repo. Pages load it right after config.js; with
+  // no such file they get an empty script and config.js's defaults stand.
+  if (urlPath === "/config.local.js") {
+    let body = "// No config.local.js in the data folder: using config.js as it is.\n";
+    try { body = fs.readFileSync(path.join(DATA, "config.local.js"), "utf8"); } catch (e) { /* none yet */ }
+    res.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-cache" });
+    return res.end(body);
+  }
+
   const filePath = path.normalize(path.join(ROOT, urlPath));
   if (!filePath.startsWith(ROOT)) {
     res.writeHead(403);

@@ -105,6 +105,7 @@
   </div>
 
   <script src="/config.js"></script>
+  <script src="/config.local.js"></script>
   <script>
     if (new URLSearchParams(location.search).get("mode") === "app") document.body.classList.add("app");
 
@@ -165,7 +166,7 @@
         if (!navigator.geolocation) return resolve({ lat: 40.71, lon: -74.01, label: "New York (default)" });
         navigator.geolocation.getCurrentPosition(
           (p) => resolve({ lat: p.coords.latitude, lon: p.coords.longitude, label: "" }),
-          () => resolve({ lat: 40.71, lon: -74.01, label: "New York (set coords in config.js)" }),
+          () => resolve({ lat: 40.71, lon: -74.01, label: "New York (set coords in config.local.js)" }),
           { timeout: 5000 }
         );
       });
