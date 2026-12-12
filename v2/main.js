@@ -689,7 +689,7 @@ setInterval(() => {
 
 // ---------------------------------------------------------------- update ----
 // Reads GitHub Releases. The public forks need no token. The private fork
-// (y70-jarvis) needs one, read from github-token.txt in the data folder at the
+// (Jarvis-app) needs one, read from github-token.txt in the data folder at the
 // moment it is used, so nothing sensitive ships in the installer.
 //
 // `fork` is the fork the pending download belongs to: this build's own fork for

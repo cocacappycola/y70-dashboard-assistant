@@ -733,7 +733,7 @@ Releases:
 |---|---|---|
 | **Main** | `cocacappycola/y70-dashboard` | The dashboard on its own. |
 | **Jarvis** | `cocacappycola/y70-dashboard-assistant` | Main plus Jarvis, a voice assistant, and alarms and timers in the top bar. |
-| **Jarvis (private)** | `cocacappycola/y70-jarvis` | A private copy of Jarvis. Its Releases need a GitHub token: a fine-grained token with read-only Contents on that repo, saved as `github-token.txt` in the app's data folder (`%APPDATA%\Y70 Dashboard`). The native shell reads it when it checks for updates; the web server never serves it. |
+| **Jarvis app (private)** | `cocacappycola/Jarvis-app` | The full Jarvis app, from a private repo. Its Releases need a GitHub token: a fine-grained token with read-only Contents on that repo, saved as `github-token.txt` in the app's data folder (`%APPDATA%\Y70 Dashboard`). The native shell reads it when it checks for updates; the web server never serves it. |
 
 **Drawer → Panel** shows them all. Tap the other one and confirm: it downloads that
 fork's latest build, and **Restart to switch** installs it over this one. Every

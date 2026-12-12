@@ -33,12 +33,12 @@ const FORKS = [
     // Use a fine-grained token with read-only Contents on this one repo,
     // saved as github-token.txt in the app's data folder. It is read by the
     // native shell only, never served to the panel, and never committed.
-    id: "jarvis-private",
-    name: "Jarvis (private)",
+    id: "jarvis-app",
+    name: "Jarvis app (private)",
     owner: "cocacappycola",
-    repo: "y70-jarvis",
+    repo: "Jarvis-app",
     private: true,
-    about: "Your private copy of Jarvis. Needs a GitHub token saved as github-token.txt in the app's data folder.",
+    about: "The full Jarvis app, from your private repo. Needs a GitHub token saved as github-token.txt in the app's data folder.",
   },
 ];
 
